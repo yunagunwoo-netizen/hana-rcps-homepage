@@ -5,7 +5,7 @@ import "./company.css";
 
 const title = "하나알씨피에스 — 가족의 생활과 아이의 배움을 돕는 앱";
 const description = "핑, 댕이톡, 뚜방방, 뚜방워즈, 북퀘스트, 아이코치. 하나알씨피에스(하나RCPS)는 가족 소통과 학습, 운동을 위한 앱을 직접 기획하고 개발합니다.";
-const ogImage = { url: "/renewal/assets/home-v3/og.png", width: 1200, height: 630, alt: "하나알씨피에스, 가족의 생활과 아이의 배움을 돕는 앱" };
+const ogImage = { url: "/renewal/assets/home-v3/share.png", width: 1200, height: 630, alt: "하나알씨피에스, 가족의 생활과 아이의 배움을 돕는 앱" };
 
 export const metadata: Metadata = {
   title,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
 
-// 앱 화면 그림의 원본과 다시 만드는 방법은 design/home-v3 에 있다.
+// 앱 화면은 여섯 앱에서 찍은 실제 화면이다. 원본과 다시 찍는 방법은 design/home-v3 에 있다.
 const asset = "/renewal/assets/home-v3";
 const email = "help@ping.ai.kr";
 
@@ -24,28 +24,34 @@ type App = {
   kind: string;
   line: string;
   image: string;
-  /** 옆에 크게 보여 주는 판의 세로 길이(가로 624 기준). */
-  detailHeight: number;
-  alt: string;
+  /** 두 화면(image, image-2)이 각각 무엇인지. */
+  alts: [string, string];
   href?: string;
   status?: "준비 중" | "테스트 중";
 };
 
 const apps: App[] = [
-  { name: "핑", kind: "가족 안부", line: "하루 한 장, 사진으로 가족의 안부를 나눕니다.", image: "ping", detailHeight: 620, href: "https://ping.ai.kr/", alt: "핑 화면 예시. 가족이 오늘 올린 사진과 사진이 모인 달력" },
-  { name: "댕이톡", kind: "가족 메신저", line: "가족끼리만 쓰는 대화방에서 이야기하고 약속을 잡습니다.", image: "dang", detailHeight: 566, href: "https://talk.ping.ai.kr/about", alt: "댕이톡 화면 예시. 가족 대화방과 저녁 산책 약속" },
-  { name: "뚜방방", kind: "수학 숙제", line: "사진으로 찍은 숙제를 채점하고 틀린 문제를 다시 풀도록 돕습니다.", image: "math", detailHeight: 812, status: "준비 중", alt: "뚜방방 화면 예시. 채점한 숙제와 틀린 문제 풀이" },
-  { name: "뚜방워즈", kind: "영어 단어", line: "캐릭터에게 가르치면서 영어 단어를 익힙니다.", image: "word", detailHeight: 790, status: "준비 중", alt: "뚜방워즈 화면 예시. 오늘의 단어와 가르친 단어 목록" },
-  { name: "북퀘스트", kind: "독서와 토론", line: "책을 읽고 AI와 생각을 주고받습니다.", image: "book", detailHeight: 610, href: "https://bookquest.co.kr", alt: "북퀘스트 화면 예시. 책 토론과 내 생각 정리" },
-  { name: "아이코치", kind: "야구 훈련", line: "휴대폰으로 찍은 야구 폼을 AI로 살펴봅니다.", image: "coach", detailHeight: 618, href: "https://icoach.ai.kr", status: "테스트 중", alt: "아이코치 화면 예시. 투구 폼의 관절 위치와 각도 변화" },
+  { name: "핑", kind: "가족 안부", line: "하루 한 장, 사진으로 가족의 안부를 나눕니다.", image: "ping", href: "https://ping.ai.kr/", alts: ["핑의 오늘 화면. 가족이 올린 사진이 모여 있다", "핑의 강아지 방 화면"] },
+  { name: "댕이톡", kind: "가족 메신저", line: "가족끼리만 쓰는 대화방에서 이야기하고 강아지도 함께 돌봅니다.", image: "dang", href: "https://talk.ping.ai.kr/about", alts: ["댕이톡 가족 방의 대화 화면", "댕이톡에서 오늘 강아지 돌보기를 나누는 화면"] },
+  { name: "뚜방방", kind: "수학 숙제", line: "사진으로 찍은 숙제를 채점하고 틀린 문제를 다시 풀도록 돕습니다.", image: "math", status: "준비 중", alts: ["뚜방방의 오늘 숙제 화면", "뚜방방의 채점 결과와 다시 풀 문제 화면"] },
+  { name: "뚜방워즈", kind: "영어 단어", line: "캐릭터에게 가르치면서 영어 단어를 익힙니다.", image: "word", status: "준비 중", alts: ["뚜방워즈의 캐릭터 방 화면", "뚜방워즈의 단어 뜻 고르기 화면"] },
+  { name: "북퀘스트", kind: "독서와 토론", line: "책을 읽고 AI와 생각을 주고받습니다.", image: "book", href: "https://bookquest.co.kr", alts: ["북퀘스트에서 AI와 책 이야기를 시작하는 화면", "북퀘스트의 토론 배틀 화면"] },
+  { name: "아이코치", kind: "야구 훈련", line: "휴대폰으로 찍은 야구 폼을 AI로 살펴봅니다.", image: "coach", href: "https://icoach.ai.kr", status: "테스트 중", alts: ["아이코치의 투구 분석 점수와 조언 화면", "아이코치의 또래 비교 화면"] },
 ];
+
+function Phone({ name, alt, sizes, eager }: { name: string; alt: string; sizes: string; eager?: boolean }) {
+  return <img className="phone" src={`${asset}/app-${name}.webp`} srcSet={`${asset}/app-${name}-small.webp 414w, ${asset}/app-${name}.webp 828w`} sizes={sizes} width="828" height="1674" alt={alt} loading={eager ? undefined : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" />;
+}
+
+const tileSizes = "(max-width: 600px) 64vw, (max-width: 900px) 34vw, 220px";
+const heroSizes = "(max-width: 600px) 56vw, (max-width: 1100px) 32vw, 270px";
 
 function AppCard({ app }: { app: App }) {
   return (
     <article>
       <div className="tile">
-        <img className="phone" src={`${asset}/${app.image}.webp`} width="768" height="1626" alt={app.alt} loading="lazy" decoding="async" />
-        <img className="detail" src={`${asset}/${app.image}-detail.webp`} width="624" height={app.detailHeight} alt="" loading="lazy" decoding="async" />
+        <Phone name={app.image} alt={app.alts[0]} sizes={tileSizes} />
+        <Phone name={`${app.image}-2`} alt={app.alts[1]} sizes={tileSizes} />
       </div>
       <h3>{app.name} <span>{app.kind}</span>{app.status && <>{" "}<small>{app.status}</small></>}</h3>
       <p>{app.line}</p>
@@ -87,10 +93,11 @@ export default function Home() {
             </div>
             <figure>
               <div className="devices">
-                <img className="tablet" src={`${asset}/tablet.webp`} srcSet={`${asset}/tablet-small.webp 960w, ${asset}/tablet.webp 1680w`} sizes="(max-width: 600px) calc(172vw - 69px), (max-width: 1100px) calc(88vw - 35px), 840px" width="1680" height="1204" alt="투구 폼을 관절과 각도로 살펴보는 아이코치 화면 예시" fetchPriority="high" />
-                <img className="phone" src={`${asset}/ping.webp`} width="768" height="1626" alt="가족이 오늘 올린 사진을 보는 핑 화면 예시" />
+                <Phone name="book" alt="북퀘스트의 실제 화면" sizes={heroSizes} eager />
+                <Phone name="ping" alt="핑의 실제 화면" sizes={heroSizes} eager />
+                <Phone name="coach" alt="아이코치의 실제 화면" sizes={heroSizes} eager />
               </div>
-              <figcaption>아이코치(테스트 중)와 핑의 예시 화면입니다.</figcaption>
+              <figcaption>북퀘스트, 핑, 아이코치(테스트 중)의 실제 화면입니다.</figcaption>
             </figure>
           </div>
         </section>
@@ -99,7 +106,7 @@ export default function Home() {
             <h2 id="apps-title">여섯 가지 서비스</h2>
             <p>네 가지는 지금 만나볼 수 있고, 두 가지는 준비하고 있습니다.</p>
             <div className="apps">{apps.map((app) => <AppCard app={app} key={app.name} />)}</div>
-            <p className="note">앱 화면은 기능을 설명하기 위해 만든 예시로, 실제 화면과 다를 수 있습니다.</p>
+            <p className="note">모두 실제 앱 화면이며, 화면 속 이름과 사진, 대화, 기록은 예시입니다. 준비 중인 앱의 화면은 바뀔 수 있습니다.</p>
           </div>
         </section>
         <section className="about" id="about" aria-labelledby="about-title">
