@@ -34,7 +34,7 @@ type App = {
 const apps: App[] = [
   { name: "핑", kind: "가족 안부", line: "하루 한 장, 사진으로 가족의 안부를 나눕니다.", image: "ping", detailHeight: 620, href: "https://ping.ai.kr/", alt: "핑 화면 예시. 가족이 오늘 올린 사진과 사진이 모인 달력" },
   { name: "댕이톡", kind: "가족 메신저", line: "가족끼리만 쓰는 대화방에서 이야기하고 약속을 잡습니다.", image: "dang", detailHeight: 566, href: "https://talk.ping.ai.kr/about", alt: "댕이톡 화면 예시. 가족 대화방과 저녁 산책 약속" },
-  { name: "뚜방방", kind: "수학 숙제", line: "숙제 사진을 채점하고 틀린 문제를 다시 풀게 돕습니다.", image: "math", detailHeight: 812, status: "준비 중", alt: "뚜방방 화면 예시. 채점한 숙제와 틀린 문제 풀이" },
+  { name: "뚜방방", kind: "수학 숙제", line: "사진으로 찍은 숙제를 채점하고 틀린 문제를 다시 풀도록 돕습니다.", image: "math", detailHeight: 812, status: "준비 중", alt: "뚜방방 화면 예시. 채점한 숙제와 틀린 문제 풀이" },
   { name: "뚜방워즈", kind: "영어 단어", line: "캐릭터에게 가르치면서 영어 단어를 익힙니다.", image: "word", detailHeight: 790, status: "준비 중", alt: "뚜방워즈 화면 예시. 오늘의 단어와 가르친 단어 목록" },
   { name: "북퀘스트", kind: "독서와 토론", line: "책을 읽고 AI와 생각을 주고받습니다.", image: "book", detailHeight: 610, href: "https://bookquest.co.kr", alt: "북퀘스트 화면 예시. 책 토론과 내 생각 정리" },
   { name: "아이코치", kind: "야구 훈련", line: "휴대폰으로 찍은 야구 폼을 AI로 살펴봅니다.", image: "coach", detailHeight: 618, href: "https://icoach.ai.kr", status: "테스트 중", alt: "아이코치 화면 예시. 투구 폼의 관절 위치와 각도 변화" },
@@ -49,7 +49,7 @@ function AppCard({ app }: { app: App }) {
       </div>
       <h3>{app.name} <span>{app.kind}</span>{app.status && <>{" "}<small>{app.status}</small></>}</h3>
       <p>{app.line}</p>
-      {app.href && <a className="more" href={app.href} aria-label={`${app.name} 자세히 보기`}>자세히 보기</a>}
+      {app.href && <a className="more" href={app.href} aria-label={`${app.name}${app.status ? ` (${app.status})` : ""} 자세히 보기`}>자세히 보기</a>}
     </article>
   );
 }
@@ -85,16 +85,19 @@ export default function Home() {
               <p>하나알씨피에스는 가족 소통과 학습, 운동을 위한 앱 여섯 가지를 직접 기획하고 개발합니다.</p>
               <a className="button" href="#apps">서비스 보기</a>
             </div>
-            <div className="devices">
-              <img className="tablet" src={`${asset}/tablet.webp`} srcSet={`${asset}/tablet-small.webp 960w, ${asset}/tablet.webp 1680w`} sizes="(max-width: 600px) 160vw, (max-width: 1100px) 86vw, 840px" width="1680" height="1204" alt="투구 폼을 관절과 각도로 살펴보는 아이코치 화면 예시" fetchPriority="high" />
-              <img className="phone" src={`${asset}/ping.webp`} width="768" height="1626" alt="가족이 오늘 올린 사진을 보는 핑 화면 예시" />
-            </div>
+            <figure>
+              <div className="devices">
+                <img className="tablet" src={`${asset}/tablet.webp`} srcSet={`${asset}/tablet-small.webp 960w, ${asset}/tablet.webp 1680w`} sizes="(max-width: 600px) calc(172vw - 69px), (max-width: 1100px) calc(88vw - 35px), 840px" width="1680" height="1204" alt="투구 폼을 관절과 각도로 살펴보는 아이코치 화면 예시" fetchPriority="high" />
+                <img className="phone" src={`${asset}/ping.webp`} width="768" height="1626" alt="가족이 오늘 올린 사진을 보는 핑 화면 예시" />
+              </div>
+              <figcaption>아이코치(테스트 중)와 핑의 예시 화면입니다.</figcaption>
+            </figure>
           </div>
         </section>
         <section className="services" id="apps" aria-labelledby="apps-title">
           <div className="shell">
             <h2 id="apps-title">여섯 가지 서비스</h2>
-            <p>매일 쓰는 기능에 집중해 만들었습니다.</p>
+            <p>네 가지는 지금 만나볼 수 있고, 두 가지는 준비하고 있습니다.</p>
             <div className="apps">{apps.map((app) => <AppCard app={app} key={app.name} />)}</div>
             <p className="note">앱 화면은 기능을 설명하기 위해 만든 예시로, 실제 화면과 다를 수 있습니다.</p>
           </div>
