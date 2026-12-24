@@ -1,12 +1,11 @@
 /* eslint-disable @next/next/no-img-element -- Fixed-size WebP assets preserve the reviewed layout. */
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./company.css";
 
-const title = "하나알씨피에스 — 가족의 하루에 필요한 앱";
-const description = "핑, 댕이톡, 뚜방방, 뚜방워즈, 북퀘스트, 아이코치. 하나알씨피에스(하나RCPS)는 가족이 이어지고 아이가 자라는 앱을 만듭니다.";
-const ogImage = { url: "/renewal/assets/home-v2/og.png", width: 1200, height: 630, alt: "하이파이브하는 두부와 절미, 가족의 하루에 필요한 앱을 만듭니다" };
+const title = "하나알씨피에스 — 가족의 생활과 아이의 배움을 돕는 앱";
+const description = "핑, 댕이톡, 뚜방방, 뚜방워즈, 북퀘스트, 아이코치. 하나알씨피에스(하나RCPS)는 가족 소통과 학습, 운동을 위한 앱을 직접 기획하고 개발합니다.";
+const ogImage = { url: "/renewal/assets/home-v3/og.png", width: 1200, height: 630, alt: "하나알씨피에스, 가족의 생활과 아이의 배움을 돕는 앱" };
 
 export const metadata: Metadata = {
   title,
@@ -16,65 +15,41 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
 
-const asset = "/renewal/assets/home-v2";
+// 앱 화면 그림의 원본과 다시 만드는 방법은 design/home-v3 에 있다.
+const asset = "/renewal/assets/home-v3";
 const email = "help@ping.ai.kr";
 
 type App = {
   name: string;
+  kind: string;
   line: string;
   image: string;
-  /** 두 마리가 함께 나오는 그림은 옆 카드에 가리지 않게 조금 작게 놓는다. */
-  pair?: boolean;
+  /** 옆에 크게 보여 주는 판의 세로 길이(가로 624 기준). */
+  detailHeight: number;
+  alt: string;
   href?: string;
-  testing?: boolean;
-  /** 실제 화면이 아니라 기능을 설명하는 예시 그림. */
-  example: ReactNode;
+  status?: "준비 중" | "테스트 중";
 };
 
-const familyApps: App[] = [
-  {
-    name: "핑", line: "사진 한 장으로 나누는 가족의 하루", image: "ping", href: "https://ping.ai.kr/",
-    example: <><b>오늘의 핑</b><span className="photos">{["fam", "dad", "kid"].map((name) => <img key={name} src={`${asset}/ping-photo-${name}.webp`} width="200" height="250" alt="" loading="lazy" decoding="async" />)}</span><span className="row on">모두 올렸어요!</span></>,
-  },
-  {
-    name: "댕이톡", line: "우리 가족과 강아지만 있는 메신저", image: "dangitalk", pair: true, href: "https://talk.ping.ai.kr/about",
-    example: <><b>우리 가족 방</b><span className="row">산책 갈 사람?</span><span className="row on mine">저요!</span><span className="row">7시에 만나요</span></>,
-  },
-];
-
-const kidApps: App[] = [
-  {
-    name: "뚜방방", line: "숙제 사진을 채점하고 다시 풀게 돕는 수학", image: "ddubangbang",
-    example: <><b>오늘 숙제</b><span className="row split">8 + 9 = 17<i>맞음</i></span><span className="row split">4 × 5 = 20<i>맞음</i></span><span className="row split on">15 ÷ 3 = 7<i>다시</i></span></>,
-  },
-  {
-    name: "뚜방워즈", line: "강아지에게 가르치며 배우는 영어 단어", image: "words",
-    example: <><b>able은 무슨 뜻이야?</b><span className="row">하기 싫은</span><span className="row on">할 수 있는</span><span className="row">준비가 된</span></>,
-  },
-  {
-    name: "북퀘스트", line: "AI 친구와 읽고 토론하는 독서 모험", image: "bookquest", pair: true, href: "https://bookquest.co.kr",
-    example: <><b>오늘의 토론</b><span className="row">토끼는 왜 낮잠을 잤을까?</span><span className="row on">이길 줄 알았으니까!</span></>,
-  },
-  {
-    name: "아이코치", line: "휴대폰으로 찍은 야구 폼을 살펴보는 AI 코치", image: "icoach", pair: true, href: "https://icoach.ai.kr", testing: true,
-    example: <><b>투구 폼 살펴보기</b>{[["중심 잡기", 84], ["팔 높이", 62], ["마무리", 74]].map(([label, value]) => <span className="meter" key={label}>{label}<span><span style={{ width: `${value}%` }} /></span></span>)}</>,
-  },
+const apps: App[] = [
+  { name: "핑", kind: "가족 안부", line: "하루 한 장, 사진으로 가족의 안부를 나눕니다.", image: "ping", detailHeight: 620, href: "https://ping.ai.kr/", alt: "핑 화면 예시. 가족이 오늘 올린 사진과 사진이 모인 달력" },
+  { name: "댕이톡", kind: "가족 메신저", line: "가족끼리만 쓰는 대화방에서 이야기하고 약속을 잡습니다.", image: "dang", detailHeight: 566, href: "https://talk.ping.ai.kr/about", alt: "댕이톡 화면 예시. 가족 대화방과 저녁 산책 약속" },
+  { name: "뚜방방", kind: "수학 숙제", line: "숙제 사진을 채점하고 틀린 문제를 다시 풀게 돕습니다.", image: "math", detailHeight: 812, status: "준비 중", alt: "뚜방방 화면 예시. 채점한 숙제와 틀린 문제 풀이" },
+  { name: "뚜방워즈", kind: "영어 단어", line: "캐릭터에게 가르치면서 영어 단어를 익힙니다.", image: "word", detailHeight: 790, status: "준비 중", alt: "뚜방워즈 화면 예시. 오늘의 단어와 가르친 단어 목록" },
+  { name: "북퀘스트", kind: "독서와 토론", line: "책을 읽고 AI와 생각을 주고받습니다.", image: "book", detailHeight: 610, href: "https://bookquest.co.kr", alt: "북퀘스트 화면 예시. 책 토론과 내 생각 정리" },
+  { name: "아이코치", kind: "야구 훈련", line: "휴대폰으로 찍은 야구 폼을 AI로 살펴봅니다.", image: "coach", detailHeight: 618, href: "https://icoach.ai.kr", status: "테스트 중", alt: "아이코치 화면 예시. 투구 폼의 관절 위치와 각도 변화" },
 ];
 
 function AppCard({ app }: { app: App }) {
   return (
     <article>
-      <div className={`tile${app.pair ? " pair" : ""}`} aria-hidden="true">
-        <img className="mascot" src={`${asset}/${app.image}.webp`} width="512" height="512" alt="" loading="lazy" decoding="async" />
-        <div className="example">{app.example}</div>
+      <div className="tile">
+        <img className="phone" src={`${asset}/${app.image}.webp`} width="768" height="1626" alt={app.alt} loading="lazy" decoding="async" />
+        <img className="detail" src={`${asset}/${app.image}-detail.webp`} width="624" height={app.detailHeight} alt="" loading="lazy" decoding="async" />
       </div>
-      <div className="app-meta">
-        <h3>{app.name}{app.testing && <>{" "}<span>테스트 중</span></>}</h3>
-        <p>{app.line}</p>
-        {app.href
-          ? <a className="button" href={app.href} aria-label={`${app.name}${app.testing ? " (테스트 중)" : ""} 만나보기`}>만나보기</a>
-          : <span className="button waiting">준비 중</span>}
-      </div>
+      <h3>{app.name} <span>{app.kind}</span>{app.status && <>{" "}<small>{app.status}</small></>}</h3>
+      <p>{app.line}</p>
+      {app.href && <a className="more" href={app.href} aria-label={`${app.name} 자세히 보기`}>자세히 보기</a>}
     </article>
   );
 }
@@ -98,42 +73,37 @@ export default function Home() {
       <a className="skip-link" href="#main">본문 바로가기</a>
       <header className="site-header">
         <div className="shell">
-          <a className="brand" href="#top"><img src="/renewal/assets/company-logo.webp" width="34" height="34" alt="" />하나알씨피에스</a>
-          <nav aria-label="주 메뉴"><a href="#family">가족 앱</a><a href="#kids">아이 앱</a><a href="#about">회사</a><a href="#contact">문의</a></nav>
+          <a className="brand" href="#top"><img src={`${asset}/symbol.webp`} width="38" height="38" alt="" />하나알씨피에스</a>
+          <nav aria-label="주 메뉴"><a href="#apps">서비스</a><a href="#about">회사</a><a href="#contact">문의</a></nav>
         </div>
       </header>
       <main id="main" tabIndex={-1}>
         <section className="hero">
           <div className="shell">
-            <div>
-              <h1>가족의 하루에 필요한 앱을 만듭니다</h1>
-              <p>안부를 나누고, 함께 이야기하고, 아이가 배우고 자라는 시간. 두부와 절미가 여섯 가지 앱을 안내합니다.</p>
-              <a className="button" href="#family">앱 둘러보기</a>
+            <div className="hero-text">
+              <h1>가족의 생활과 아이의 배움을 돕는 앱</h1>
+              <p>하나알씨피에스는 가족 소통과 학습, 운동을 위한 앱 여섯 가지를 직접 기획하고 개발합니다.</p>
+              <a className="button" href="#apps">서비스 보기</a>
             </div>
-            <div className="hero-art"><img src={`${asset}/hero.webp`} width="512" height="512" alt="뛰어올라 하이파이브하는 두부와 절미" fetchPriority="high" /></div>
+            <div className="devices">
+              <img className="tablet" src={`${asset}/tablet.webp`} srcSet={`${asset}/tablet-small.webp 960w, ${asset}/tablet.webp 1680w`} sizes="(max-width: 600px) 160vw, (max-width: 1100px) 86vw, 840px" width="1680" height="1204" alt="투구 폼을 관절과 각도로 살펴보는 아이코치 화면 예시" fetchPriority="high" />
+              <img className="phone" src={`${asset}/ping.webp`} width="768" height="1626" alt="가족이 오늘 올린 사진을 보는 핑 화면 예시" />
+            </div>
           </div>
         </section>
-        <section className="group" id="family" aria-labelledby="family-title">
+        <section className="services" id="apps" aria-labelledby="apps-title">
           <div className="shell">
-            <h2 id="family-title">가족이 이어지는 앱</h2>
-            <p>떨어져 있어도 서로의 하루를 알 수 있게 돕습니다.</p>
-            <div className="apps">{familyApps.map((app) => <AppCard app={app} key={app.name} />)}</div>
-            <p className="note">앱 화면은 기능을 쉽게 보여 드리려고 그린 예시입니다.</p>
-          </div>
-        </section>
-        <section className="group" id="kids" aria-labelledby="kids-title">
-          <div className="shell">
-            <h2 id="kids-title">아이가 자라는 앱</h2>
-            <p>북퀘스트와 아이코치를 먼저 만날 수 있고, 뚜방방과 뚜방워즈는 준비하고 있습니다.</p>
-            <div className="apps">{kidApps.map((app) => <AppCard app={app} key={app.name} />)}</div>
-            <p className="note">앱 화면은 기능을 쉽게 보여 드리려고 그린 예시입니다.</p>
+            <h2 id="apps-title">여섯 가지 서비스</h2>
+            <p>매일 쓰는 기능에 집중해 만들었습니다.</p>
+            <div className="apps">{apps.map((app) => <AppCard app={app} key={app.name} />)}</div>
+            <p className="note">앱 화면은 기능을 설명하기 위해 만든 예시로, 실제 화면과 다를 수 있습니다.</p>
           </div>
         </section>
         <section className="about" id="about" aria-labelledby="about-title">
           <div className="shell">
             <div id="contact">
-              <h2 id="about-title">작은 회사가 직접 기획하고 만듭니다</h2>
-              <p>궁금한 점이나 함께할 일이 있다면 편하게 알려 주세요.</p>
+              <h2 id="about-title">기획부터 운영까지 직접 합니다</h2>
+              <p>서비스 이용과 제휴 문의를 메일로 받습니다.</p>
               <a className="button" href={`mailto:${email}`}>{email}</a>
             </div>
             <dl>
