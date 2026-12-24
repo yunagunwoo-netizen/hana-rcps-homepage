@@ -1,17 +1,17 @@
 /* 회사 홈페이지: 파란색 하나, 같은 칸·기기 틀·글씨만 쓴다. 앱마다 다른 색을 넣지 않는다. */
-html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 5.25rem; }
 
 .company-site {
   --ink: #101c28; --soft: #52606d; --line: #c9d9e5; --main: #0b63a8; --deep: #0a3f6e; --tint: #eaf1f7;
   background: #fff; color: var(--ink); overflow-x: clip; word-break: keep-all;
-  font: 17px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
+  font: 1.0625rem/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
 
   & *, & *::before, & *::after { box-sizing: border-box; min-width: 0; }
   & img { display: block; max-width: 100%; height: auto; }
   & a { color: inherit; text-decoration: none; }
   & h1, & h2, & h3, & p, & dl, & dd, & figure { margin: 0; }
   & h1, & h2, & h3 { font-weight: 700; letter-spacing: -.035em; line-height: 1.16; text-wrap: balance; }
-  & h2 { font-size: clamp(28px, 3.2vw, 42px); }
+  & h2 { font-size: clamp(1.75rem, 3.2vw, 2.625rem); }
   & :focus-visible { outline: 3px solid var(--main); outline-offset: 4px; border-radius: 4px; }
   & main:focus { outline: none; }
 
@@ -25,39 +25,39 @@ html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
   & .site-header { position: sticky; top: 0; z-index: 10; background: #fff; }
   & .site-header .shell { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; min-height: 72px; }
-  & .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
-  & nav { display: flex; gap: 28px; font-size: 16px; font-weight: 500; }
+  & .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; }
+  & nav { display: flex; gap: 28px; font-size: 1rem; font-weight: 500; }
   & nav a { padding: 10px 0; }
   & nav a:hover { color: var(--main); }
 
   & .hero { overflow: hidden; background: var(--deep); color: #fff; }
   & .hero .shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr); align-items: center; gap: 56px; padding-top: 64px; }
   & .hero-text { position: relative; z-index: 3; padding-bottom: 64px; }
-  & h1 { font-size: clamp(36px, 3.9vw, 54px); }
-  & .hero p { max-width: 30em; margin: 20px 0 30px; color: #d3e4f2; font-size: 18px; text-wrap: pretty; }
+  & h1 { font-size: clamp(2.25rem, 3.9vw, 3.375rem); }
+  & .hero p { max-width: 30em; margin: 20px 0 30px; color: #d3e4f2; font-size: 1.125rem; text-wrap: pretty; }
   & .hero .button { background: #fff; color: var(--deep); }
   & .hero .button:hover { background: #e3eff8; }
   & .hero :focus-visible { outline-color: #fff; }
   /* 넓은 화면에서는 태블릿을 오른쪽으로 조금 더 내보낸다. */
   & figure { margin-right: clamp(-70px, calc((1240px - 100vw) / 2), 0px); }
   & .devices { position: relative; }
-  & figcaption { padding: 16px 0 18px; color: #d3e4f2; font-size: 14px; text-align: right; }
+  & figcaption { position: relative; z-index: 1; padding: 16px 0 18px; color: #d3e4f2; font-size: 0.875rem; text-align: right; }
   & .tablet { width: 100%; border-radius: 3.6% / 5%; box-shadow: 0 50px 90px -40px #021526; }
   & .phone { border-radius: 15.5% / 7.4%; box-shadow: 0 40px 70px -34px #04203acc, 0 10px 24px -14px #04203a80; }
   & .devices .phone { position: absolute; z-index: 2; left: -5%; bottom: -126px; width: 27%; }
 
   & .services { padding-top: clamp(64px, 8vw, 112px); }
-  & .services .shell > p { margin-top: 12px; color: var(--soft); font-size: 18px; }
-  & .services .shell > .note { margin-top: 44px; font-size: 14px; }
+  & .services .shell > p { margin-top: 12px; color: var(--soft); font-size: 1.125rem; }
+  & .services .shell > .note { margin-top: 44px; font-size: 0.875rem; }
   & .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 32px; margin-top: 44px; }
   & .tile { position: relative; height: 480px; overflow: hidden; border-radius: 16px; background: linear-gradient(160deg, #eaf1f7, #d3e1ec); }
   & .tile .phone { position: absolute; left: 6.5%; top: 44px; width: min(44%, 256px); }
   & .detail { position: absolute; right: 6%; top: 50%; width: 39%; max-width: 260px; border-radius: 14px; box-shadow: 0 30px 50px -30px #04203a99, 0 0 0 1px #0b35580f; transform: translateY(-50%); }
   & article:nth-child(4n + 3) .phone, & article:nth-child(4n + 4) .phone { left: auto; right: 6.5%; }
   & article:nth-child(4n + 3) .detail, & article:nth-child(4n + 4) .detail { right: auto; left: 6%; }
-  & h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 22px; font-size: 26px; }
-  & h3 span { color: var(--soft); font-size: 16px; font-weight: 500; letter-spacing: 0; }
-  & h3 small { margin-left: auto; padding: 5px 9px; border-radius: 6px; background: var(--tint); color: var(--main); font-size: 14px; font-weight: 600; letter-spacing: 0; }
+  & h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 22px; font-size: 1.625rem; }
+  & h3 span { color: var(--soft); font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+  & h3 small { margin-left: auto; padding: 5px 9px; border-radius: 6px; background: var(--tint); color: var(--main); font-size: 0.875rem; font-weight: 600; letter-spacing: 0; }
   & article > p { margin-top: 6px; color: var(--soft); }
   & .more { display: inline-block; margin-top: 2px; padding: 8px 0; color: var(--main); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
   & .more:hover { color: var(--deep); }
@@ -69,7 +69,7 @@ html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 84px; }
   & dt { flex: 0 0 8em; color: var(--soft); }
   & dd { flex: 1 1 9em; overflow-wrap: anywhere; font-weight: 500; }
   & dd a { display: inline-block; margin: -10px 0; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
-  & footer { padding-block: 24px; color: var(--soft); font-size: 15px; }
+  & footer { padding-block: 24px; color: var(--soft); font-size: 0.9375rem; }
   & footer .shell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; }
   & ul { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; list-style: none; }
   & li a { display: inline-block; margin-left: 8px; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
@@ -93,9 +93,9 @@ html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 84px; }
   .company-site {
     /* 문의는 「회사」 자리에 함께 있어 좁은 화면에서는 두 개만 둔다. */
     & nav a:last-child { display: none; }
-    & nav { gap: 16px; font-size: 15px; }
+    & nav { gap: 16px; font-size: 0.9375rem; }
     & .site-header .shell { gap: 12px; }
-    & .brand { gap: 7px; font-size: 17px; white-space: nowrap; }
+    & .brand { gap: 7px; font-size: 1.0625rem; white-space: nowrap; }
     & .about .shell { grid-template-columns: minmax(0, 1fr); }
     & dt { flex-basis: 7.4em; }
   }
@@ -104,9 +104,9 @@ html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 84px; }
 @media (max-width: 600px) {
   .company-site {
     & .hero .shell { gap: 32px; padding-top: 40px; }
-    & .hero p { margin: 14px 0 22px; font-size: 17px; }
+    & .hero p { margin: 14px 0 22px; font-size: 1.0625rem; }
     & .devices { height: min(118vw, 520px); }
-    & figcaption { position: relative; padding: 8px 0 18px; }
+    & figcaption { padding: 8px 0 18px; }
     & .tablet { position: absolute; left: 24%; top: 26px; width: 172%; max-width: none; margin: 0; }
     & .devices .phone { top: 0; bottom: auto; width: 54%; }
     /* 좁은 화면에서는 휴대폰 한 대만 온전히 보여 준다. */
@@ -126,7 +126,7 @@ html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 84px; }
     overflow-wrap: anywhere;
     & .site-header { position: static; }
     & .site-header .shell { padding-block: 10px; gap: 0 12px; }
-    & h1, & h2 { font-size: 26px; }
+    & h1, & h2 { font-size: 1.625rem; }
     & h3 small { margin-left: 0; }
     & .button { padding: 0 14px; }
   }
