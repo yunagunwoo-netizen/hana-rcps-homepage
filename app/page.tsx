@@ -93,11 +93,11 @@ export default function Home() {
             </div>
             <figure>
               <div className="devices">
-                <Phone name="book" alt="북퀘스트의 실제 화면" sizes={heroSizes} eager />
-                <Phone name="ping" alt="핑의 실제 화면" sizes={heroSizes} eager />
-                <Phone name="coach" alt="아이코치의 실제 화면" sizes={heroSizes} eager />
+                <Phone name="book" alt="북퀘스트에서 AI와 책 이야기를 시작하는 화면" sizes={heroSizes} eager />
+                <Phone name="ping" alt="핑의 오늘 화면. 가족이 올린 사진이 모여 있다" sizes={heroSizes} eager />
+                <Phone name="coach" alt="아이코치의 투구 분석 점수와 조언 화면" sizes={heroSizes} eager />
               </div>
-              <figcaption>북퀘스트, 핑, 아이코치(테스트 중)의 실제 화면입니다.</figcaption>
+              <figcaption>북퀘스트, 핑, 아이코치(테스트 중)의 실제 화면이며 내용은 예시입니다.</figcaption>
             </figure>
           </div>
         </section>
@@ -106,7 +106,7 @@ export default function Home() {
             <h2 id="apps-title">여섯 가지 서비스</h2>
             <p>네 가지는 지금 만나볼 수 있고, 두 가지는 준비하고 있습니다.</p>
             <div className="apps">{apps.map((app) => <AppCard app={app} key={app.name} />)}</div>
-            <p className="note">모두 실제 앱 화면이며, 화면 속 이름과 사진, 대화, 기록은 예시입니다. 준비 중인 앱의 화면은 바뀔 수 있습니다.</p>
+            <p className="note">모두 실제 앱 화면이며, 화면 속 이름과 사진, 대화, 기록은 예시입니다. 준비 중이거나 테스트 중인 앱의 화면은 바뀔 수 있습니다.</p>
           </div>
         </section>
         <section className="about" id="about" aria-labelledby="about-title">

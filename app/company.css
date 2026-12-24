@@ -104,10 +104,9 @@ html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 5.25rem; 
     & .devices .phone { width: 48%; }
     & .devices .phone:nth-child(2) { width: 58%; }
     & figcaption { padding: 18px 0 20px; }
-    /* 좁은 화면에서는 휴대폰 한 대만 온전히 보여 준다. */
-    & .tile { padding: 32px 0; }
-    & .tile .phone { width: 66%; }
-    & .tile .phone:nth-child(2) { display: none; }
+    /* 좁은 화면에서는 한 대를 크게 보여 주고, 둘째 화면은 옆으로 밀어서 본다. */
+    & .tile { justify-content: flex-start; gap: 8%; padding: 32px 15%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    & .tile .phone { width: 100%; scroll-snap-align: center; }
   }
 }
 
