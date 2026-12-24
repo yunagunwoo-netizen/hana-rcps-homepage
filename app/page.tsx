@@ -69,10 +69,10 @@ function AppCard({ app }: { app: App }) {
         <div className="example">{app.example}</div>
       </div>
       <div className="app-meta">
-        <h3>{app.name}{app.testing && <span>테스트 중</span>}</h3>
+        <h3>{app.name}{app.testing && <>{" "}<span>테스트 중</span></>}</h3>
         <p>{app.line}</p>
         {app.href
-          ? <a className="button" href={app.href} target="_blank" rel="noopener" aria-label={`${app.name}${app.testing ? " (테스트 중)" : ""} 만나보기, 새 창`}>만나보기</a>
+          ? <a className="button" href={app.href} aria-label={`${app.name}${app.testing ? " (테스트 중)" : ""} 만나보기`}>만나보기</a>
           : <span className="button waiting">준비 중</span>}
       </div>
     </article>
@@ -118,6 +118,7 @@ export default function Home() {
             <h2 id="family-title">가족이 이어지는 앱</h2>
             <p>떨어져 있어도 서로의 하루를 알 수 있게 돕습니다.</p>
             <div className="apps">{familyApps.map((app) => <AppCard app={app} key={app.name} />)}</div>
+            <p className="note">앱 화면은 기능을 쉽게 보여 드리려고 그린 예시입니다.</p>
           </div>
         </section>
         <section className="group" id="kids" aria-labelledby="kids-title">

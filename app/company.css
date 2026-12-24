@@ -19,13 +19,13 @@ html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 84px; }
   & .skip-link { position: fixed; top: 8px; left: 8px; z-index: 20; padding: 12px 20px; background: #fff; border-radius: 25px; font-weight: 700; transform: translateY(-200%); }
   & .skip-link:focus { transform: none; }
 
-  & .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 25px; background: var(--main); color: #fff; font-weight: 700; white-space: nowrap; transition: background .2s; }
+  & .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 1px solid transparent; border-radius: 25px; background: var(--main); color: #fff; font-weight: 700; white-space: nowrap; transition: background .2s; }
   & a.button:hover { background: var(--main-dark); }
   & a.button:focus-visible { border-radius: 25px; }
   & .button.waiting { background: var(--tint); color: var(--soft); }
 
   & .site-header { position: sticky; top: 0; z-index: 10; background: #fff; }
-  & .site-header .shell { display: flex; align-items: center; gap: 28px; height: 68px; }
+  & .site-header .shell { display: flex; align-items: center; gap: 28px; min-height: 68px; }
   & .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
   & nav { display: flex; gap: 28px; font-size: 16px; font-weight: 600; }
   & nav a { padding: 10px 0; }
@@ -74,7 +74,7 @@ html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 84px; }
   & dl div { display: grid; grid-template-columns: 8em 1fr; padding: 14px 0; border-top: 1.5px solid var(--line); }
   & dt { color: var(--soft); }
   & dd { font-weight: 600; }
-  & dd a { display: inline-block; margin: -10px 0; padding: 10px 0; }
+  & dd a { display: inline-block; margin: -10px 0; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
   & footer { padding-block: 24px; color: var(--soft); font-size: 15px; }
   & footer .shell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; }
   & ul { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; padding: 0; list-style: none; }
