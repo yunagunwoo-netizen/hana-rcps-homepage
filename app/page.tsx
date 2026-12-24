@@ -1,68 +1,143 @@
-/* eslint-disable @next/next/no-img-element -- Approved fixed-size WebP assets preserve the reviewed layout. */
+/* eslint-disable @next/next/no-img-element -- Fixed-size WebP assets preserve the reviewed layout. */
 import type { Metadata } from "next";
-import Link from "next/link";
-import CompanyHeader from "@/components/company-header";
-import LandingMotion from "@/components/landing-motion";
+import type { ReactNode } from "react";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./company.css";
 
+const title = "하나알씨피에스 — 가족의 하루에 필요한 앱";
+const description = "핑, 댕이톡, 뚜방방, 뚜방워즈, 북퀘스트, 아이코치. 하나알씨피에스(하나RCPS)는 가족이 이어지고 아이가 자라는 앱을 만듭니다.";
+const ogImage = { url: "/renewal/assets/home-v2/og.png", width: 1200, height: 630, alt: "하이파이브하는 두부와 절미, 가족의 하루에 필요한 앱을 만듭니다" };
+
 export const metadata: Metadata = {
- title: "하나RCPS — 일상을 잇는 디지털 서비스",
- description: "사진으로 나누는 안부, 가족만의 대화, 배움과 훈련의 경험. 하나RCPS의 대표 서비스 핑과 댕이톡을 만나보세요.",
- alternates: { canonical: "https://hanarcps.com/" },
+  title,
+  description,
+  alternates: { canonical: "https://hanarcps.com/" },
+  openGraph: { type: "website", url: "https://hanarcps.com/", siteName: "하나알씨피에스", locale: "ko_KR", title, description, images: [ogImage] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
 
+const asset = "/renewal/assets/home-v2";
+const email = "help@ping.ai.kr";
+
+type App = {
+  name: string;
+  line: string;
+  image: string;
+  /** 두 마리가 함께 나오는 그림은 옆 카드에 가리지 않게 조금 작게 놓는다. */
+  pair?: boolean;
+  href?: string;
+  testing?: boolean;
+  /** 실제 화면이 아니라 기능을 설명하는 예시 그림. */
+  example: ReactNode;
+};
+
+const familyApps: App[] = [
+  {
+    name: "핑", line: "사진 한 장으로 나누는 가족의 하루", image: "ping", href: "https://ping.ai.kr/",
+    example: <><b>오늘의 핑</b><span className="photos">{["fam", "dad", "kid"].map((name) => <img key={name} src={`${asset}/ping-photo-${name}.webp`} width="200" height="250" alt="" loading="lazy" decoding="async" />)}</span><span className="row on">모두 올렸어요!</span></>,
+  },
+  {
+    name: "댕이톡", line: "우리 가족과 강아지만 있는 메신저", image: "dangitalk", pair: true, href: "https://talk.ping.ai.kr/about",
+    example: <><b>우리 가족 방</b><span className="row">산책 갈 사람?</span><span className="row on mine">저요!</span><span className="row">7시에 만나요</span></>,
+  },
+];
+
+const kidApps: App[] = [
+  {
+    name: "뚜방방", line: "숙제 사진을 채점하고 다시 풀게 돕는 수학", image: "ddubangbang",
+    example: <><b>오늘 숙제</b><span className="row split">8 + 9 = 17<i>맞음</i></span><span className="row split">4 × 5 = 20<i>맞음</i></span><span className="row split on">15 ÷ 3 = 7<i>다시</i></span></>,
+  },
+  {
+    name: "뚜방워즈", line: "강아지에게 가르치며 배우는 영어 단어", image: "words",
+    example: <><b>able은 무슨 뜻이야?</b><span className="row">하기 싫은</span><span className="row on">할 수 있는</span><span className="row">준비가 된</span></>,
+  },
+  {
+    name: "북퀘스트", line: "AI 친구와 읽고 토론하는 독서 모험", image: "bookquest", pair: true, href: "https://bookquest.co.kr",
+    example: <><b>오늘의 토론</b><span className="row">토끼는 왜 낮잠을 잤을까?</span><span className="row on">이길 줄 알았으니까!</span></>,
+  },
+  {
+    name: "아이코치", line: "휴대폰으로 찍은 야구 폼을 살펴보는 AI 코치", image: "icoach", pair: true, href: "https://icoach.ai.kr", testing: true,
+    example: <><b>투구 폼 살펴보기</b>{[["중심 잡기", 84], ["팔 높이", 62], ["마무리", 74]].map(([label, value]) => <span className="meter" key={label}>{label}<span><span style={{ width: `${value}%` }} /></span></span>)}</>,
+  },
+];
+
+function AppCard({ app }: { app: App }) {
+  return (
+    <article>
+      <div className={`tile${app.pair ? " pair" : ""}`} aria-hidden="true">
+        <img className="mascot" src={`${asset}/${app.image}.webp`} width="512" height="512" alt="" loading="lazy" decoding="async" />
+        <div className="example">{app.example}</div>
+      </div>
+      <div className="app-meta">
+        <h3>{app.name}{app.testing && <span>테스트 중</span>}</h3>
+        <p>{app.line}</p>
+        {app.href
+          ? <a className="button" href={app.href} target="_blank" rel="noopener" aria-label={`${app.name} 만나보기, 새 창`}>만나보기</a>
+          : <span className="button waiting">준비 중</span>}
+      </div>
+    </article>
+  );
+}
+
+const facts = [
+  ["회사명", "주식회사 하나알씨피에스"],
+  ["대표", "이지원"],
+  ["사업자등록번호", "276-86-03082"],
+  ["통신판매업", "2026-수원영통-1022"],
+  ["주소", "경기도 수원시 영통구 광교중앙로248번길 7-3, 3층 16호"],
+];
+
 export default function Home() {
- return (<div className="company-site">
-  <a className="skip-link" href="#main">본문 바로가기</a>
-  <CompanyHeader />
-  <main id="main">
-    <section className="hero" id="top" aria-labelledby="hero-title">
-      <svg className="hero-lines" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-80 690C360 790 990 390 1560 340"/><path d="M-80 625C420 735 880 270 1560 260"/><path d="M-80 565C480 660 880 190 1560 185"/></svg>
-      <div className="shell hero-grid">
-        <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow"><span className="signal-dot" aria-hidden="true"></span> DIGITAL EXPERIENCES, CLOSER TO LIFE</p>
-          <h1 id="hero-title">일상은 더 가깝게.<br />연결은 더 <em>새롭게.</em></h1>
-          <p className="hero-description">기록하고, 대화하고, 배우는 순간.<br />하나RCPS는 사람과 일상을 잇는 서비스를 만듭니다.</p>
-          <div className="hero-actions"><a className="button button-white" href="#services">우리의 서비스 <span aria-hidden="true">↘</span></a><a className="hero-ping-link" href="https://ping.ai.kr/" target="_blank" rel="noopener">대표 서비스 핑 만나보기 <span aria-hidden="true">↗</span></a></div>
+  return (
+    <div className="company-site" id="top">
+      <a className="skip-link" href="#main">본문 바로가기</a>
+      <header className="site-header">
+        <div className="shell">
+          <a className="brand" href="#top"><img src="/renewal/assets/company-logo.webp" width="34" height="34" alt="" />하나알씨피에스</a>
+          <nav aria-label="주 메뉴"><a href="#family">가족 앱</a><a href="#kids">아이 앱</a><a href="#about">회사</a><a href="#contact">문의</a></nav>
         </div>
-        <div className="hero-art">
-          <div className="art-orbit orbit-one" aria-hidden="true"></div><div className="art-orbit orbit-two" aria-hidden="true"></div>
-          <span className="art-word art-word-ping" aria-hidden="true">PING<span>사진으로 나누는 안부</span></span>
-          <LandingMotion id="company-family-video" name="가족의 일상 애니메이션" className="brand-motion" poster="/renewal/assets/landing-motion/ping-poster-v1.webp" posterAlt="부모와 아이가 강아지와 함께 웃는 가족 애니메이션" mobile="/renewal/assets/landing-motion/ping-mobile-v1.mp4" desktop="/renewal/assets/landing-motion/ping-desktop-v1.mp4" priority repeatWhileVisible minimalControls />
-          <span className="art-word art-word-dang" aria-hidden="true">댕이톡<span>우리 가족만의 대화</span></span>
-          <p className="art-caption">작은 순간이, 우리를 이어주니까.</p>
-        </div>
-      </div>
-      <div className="shell hero-bottom"><span>EVERYDAY, MORE CONNECTED.</span><a href="#services">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
-    </section>
-
-    <section className="portfolio shell" id="services" aria-labelledby="services-title">
-      <div className="section-heading"><div><p className="eyebrow">01 / OUR SERVICES</p><h2 id="services-title">서로 다른 경험.<br />하나로 이어지는 일상.</h2></div><p className="section-description">가족의 안부부터 배움과 훈련까지.<br />일상에 필요한 연결을 서비스로 만듭니다.</p></div>
-      <div className="featured-services">
-        <article className="service-feature service-ping">
-          <a className="service-visual ping-visual" href="https://ping.ai.kr/" target="_blank" rel="noopener" aria-label="대표 서비스 핑 알아보기"><img src="/renewal/assets/ping-photos.webp" width="1536" height="1024" alt="강아지, 식사, 산책 등 사진으로 남기는 일상 여섯 가지 구성 예시" loading="lazy" decoding="async" /><span className="visual-caption">각자의 오늘이, 우리 가족의 기록으로.</span><span className="visual-arrow" aria-hidden="true">↗</span></a>
-          <div className="service-meta"><div className="service-title-line"><h3>핑 <span>PING</span></h3><span className="featured-label">대표 서비스</span></div><p className="service-promise">한 장의 사진으로 나누는 가족의 안부.</p><p className="service-description">오늘의 순간을 나누고, 가족만의 추억을 쌓아요.</p><a className="text-link" href="https://ping.ai.kr/" target="_blank" rel="noopener">핑 만나보기 <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article className="service-feature service-dang">
-          <Link className="service-visual dang-visual" href="/dangitalk" aria-label="댕이톡 알아보기"><span className="dang-visual-ring" aria-hidden="true"></span><div className="app-frame"><img src="/renewal/assets/app/dang-family.jpg" width="390" height="844" alt="강아지 캐릭터가 가족의 대화에 참여하는 댕이톡 실제 앱 화면 · 데모 대화" loading="lazy" decoding="async" /></div><span className="visual-caption">가족의 대화에, 우리 집 막내도 함께.</span><span className="visual-arrow" aria-hidden="true">↗</span></Link>
-          <div className="service-meta"><div className="service-title-line"><h3><img src="/renewal/assets/brand/dangitalk-dubi-d.webp" width="28" height="28" alt="" />댕이톡</h3><span className="service-category">FAMILY MESSENGER</span></div><p className="service-promise">우리 가족만의 메신저. 강아지도 함께.</p><p className="service-description">단독 사용을 기본으로, 핑 아바타는 선택으로.</p><Link className="text-link" href="/dangitalk">댕이톡 만나보기 <span aria-hidden="true">↗</span></Link></div>
-        </article>
-      </div>
-      <div className="more-services"><p className="eyebrow">AND MORE, IN EVERYDAY LIFE</p><div className="service-directory"><a href="https://bookquest.co.kr" target="_blank" rel="noopener"><span className="directory-index">03</span><div><h3>BookQuest</h3><p>읽고 배우며 성장하는 독서 경험</p></div><span className="directory-arrow" aria-hidden="true">↗</span></a><a href="https://icoach.ai.kr" target="_blank" rel="noopener"><span className="directory-index">04</span><div><h3>iCoach</h3><p>움직임을 분석하는 스포츠 훈련 경험</p></div><span className="directory-arrow" aria-hidden="true">↗</span></a></div></div>
-    </section>
-
-    <section className="approach" id="approach" aria-labelledby="approach-title"><div className="shell">
-      <div className="section-heading"><div><p className="eyebrow">02 / OUR APPROACH</p><h2 id="approach-title">좋은 서비스는,<br />생활에서 시작됩니다.</h2></div><p className="section-description">더 많은 기능보다,<br />사람에게 필요한 경험을 먼저 생각합니다.</p></div>
-      <div className="principles"><article><span className="principle-number">01</span><h3>가볍게 시작하는 경험</h3><p>핑에서는 긴 설명 대신 한 장의 사진으로.<br />일상에서 자연스럽게 사용할 수 있는<br />간결한 흐름을 생각합니다.</p></article><article><span className="principle-number">02</span><h3>사람에 맞추는 경험</h3><p>댕이톡의 이름, 견종, 테마와 참여 설정.<br />모두에게 같은 방식보다<br />우리 가족에게 맞는 경험을 만듭니다.</p></article><article><span className="principle-number">03</span><h3>목적이 분명한 경험</h3><p>가족에게 안부를 전하고, 책을 읽고,<br />움직임을 돌아보는 순간까지.<br />각 서비스의 본질에 집중합니다.</p></article></div>
-    </div></section>
-
-    <section className="about shell" id="about" aria-labelledby="about-title">
-      <div className="about-copy"><p className="eyebrow">03 / ABOUT HANA RCPS</p><h2 id="about-title">일상의 다음 연결을<br />만드는 회사.</h2><p>하나RCPS는 기록과 소통, 배움과 훈련을 위한<br />디지털 서비스를 기획하고 개발합니다.</p><span className="about-wordmark" aria-hidden="true">HANA<span>RCPS</span></span></div>
-      <dl className="company-facts"><div><dt>회사명</dt><dd>하나RCPS <span>HANA RCPS</span></dd></div><div><dt>서비스</dt><dd>핑 · 댕이톡 · BookQuest · iCoach</dd></div><div><dt>소재지</dt><dd>경기도 수원시 영통구<br />광교중앙로248번길 7-3, 3층</dd></div><div><dt>문의</dt><dd><a href="mailto:yunagunwoo@gmail.com">yunagunwoo@gmail.com <span aria-hidden="true">↗</span></a></dd></div></dl>
-    </section>
-
-    <section className="contact" id="contact" aria-labelledby="contact-title"><div className="shell contact-grid"><div><p className="eyebrow">LET’S CONNECT</p><h2 id="contact-title">이야기의 시작은,<br />하나의 연결에서.</h2><p>서비스에 관한 문의와 협업 제안을 들려주세요.</p><a className="contact-email" href="mailto:yunagunwoo@gmail.com">yunagunwoo@gmail.com <span aria-hidden="true">↗</span></a></div><div className="support-directory"><p>서비스 이용 안내</p><a href="https://ping.ai.kr/" target="_blank" rel="noopener">핑 <span>서비스 소개 및 이용 안내</span><b aria-hidden="true">↗</b></a><Link href="/dangitalk#faq">댕이톡 <span>가족 공간 및 이용 범위</span><b aria-hidden="true">↗</b></Link></div></div></section>
-  </main>
-  <footer className="site-footer"><div className="shell footer-inner"><span className="footer-brand">하나RCPS</span><span>© 2026 HANA RCPS</span><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></div></footer>
-</div>);
+      </header>
+      <main id="main" tabIndex={-1}>
+        <section className="hero">
+          <div className="shell">
+            <div>
+              <h1>가족의 하루에 필요한 앱을 만듭니다</h1>
+              <p>안부를 나누고, 함께 이야기하고, 아이가 배우고 자라는 시간. 두부와 절미가 여섯 가지 앱을 안내합니다.</p>
+              <a className="button" href="#family">앱 둘러보기</a>
+            </div>
+            <div className="hero-art"><img src={`${asset}/hero.webp`} width="512" height="512" alt="뛰어올라 하이파이브하는 두부와 절미" fetchPriority="high" /></div>
+          </div>
+        </section>
+        <section className="group" id="family" aria-labelledby="family-title">
+          <div className="shell">
+            <h2 id="family-title">가족이 이어지는 앱</h2>
+            <p>떨어져 있어도 서로의 하루를 알 수 있게 돕습니다.</p>
+            <div className="apps">{familyApps.map((app) => <AppCard app={app} key={app.name} />)}</div>
+          </div>
+        </section>
+        <section className="group" id="kids" aria-labelledby="kids-title">
+          <div className="shell">
+            <h2 id="kids-title">아이가 자라는 앱</h2>
+            <p>숙제, 영어, 책, 야구를 곁에서 함께합니다.</p>
+            <div className="apps">{kidApps.map((app) => <AppCard app={app} key={app.name} />)}</div>
+            <p className="note">앱 화면은 기능을 쉽게 보여 드리려고 그린 예시입니다.</p>
+          </div>
+        </section>
+        <section className="about" id="about" aria-labelledby="about-title">
+          <div className="shell">
+            <div id="contact">
+              <h2 id="about-title">작은 회사가 직접 기획하고 만듭니다</h2>
+              <p>궁금한 점이나 함께할 일이 있다면 편하게 알려 주세요.</p>
+              <a className="button" href={`mailto:${email}`}>{email}</a>
+            </div>
+            <dl>
+              {facts.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
+              <div><dt>전화</dt><dd><a href="tel:031-344-0808">031-344-0808</a></dd></div>
+            </dl>
+          </div>
+        </section>
+      </main>
+      <footer><div className="shell">© 2026 주식회사 하나알씨피에스</div></footer>
+    </div>
+  );
 }
