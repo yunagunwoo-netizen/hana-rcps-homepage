@@ -126,6 +126,7 @@ html:has(.company-site) { scroll-behavior: smooth; scroll-padding-top: 84px; }
     & .tile { aspect-ratio: auto; padding: 54% 12px 12px; }
     & .mascot, & .pair .mascot { left: 20%; top: 0; width: 60%; transform: none; }
     & .example { position: static; width: auto; transform: none; }
+    & .row.split { flex-wrap: wrap; white-space: normal; }
     & .app-meta { grid-template-columns: minmax(0, 1fr); }
     & .app-meta .button { grid-column: 1; grid-row: auto; justify-self: start; }
     & dl div { grid-template-columns: minmax(0, 1fr); }
