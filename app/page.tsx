@@ -72,7 +72,7 @@ function AppCard({ app }: { app: App }) {
         <h3>{app.name}{app.testing && <span>테스트 중</span>}</h3>
         <p>{app.line}</p>
         {app.href
-          ? <a className="button" href={app.href} target="_blank" rel="noopener" aria-label={`${app.name} 만나보기, 새 창`}>만나보기</a>
+          ? <a className="button" href={app.href} target="_blank" rel="noopener" aria-label={`${app.name}${app.testing ? " (테스트 중)" : ""} 만나보기, 새 창`}>만나보기</a>
           : <span className="button waiting">준비 중</span>}
       </div>
     </article>
@@ -85,6 +85,11 @@ const facts = [
   ["사업자등록번호", "276-86-03082"],
   ["통신판매업", "2026-수원영통-1022"],
   ["주소", "경기도 수원시 영통구 광교중앙로248번길 7-3, 3층 16호"],
+];
+
+const policies = [
+  { name: "핑", base: "https://ping.ai.kr" },
+  { name: "댕이톡", base: "https://talk.ping.ai.kr" },
 ];
 
 export default function Home() {
@@ -118,7 +123,7 @@ export default function Home() {
         <section className="group" id="kids" aria-labelledby="kids-title">
           <div className="shell">
             <h2 id="kids-title">아이가 자라는 앱</h2>
-            <p>숙제, 영어, 책, 야구를 곁에서 함께합니다.</p>
+            <p>북퀘스트와 아이코치를 먼저 만날 수 있고, 뚜방방과 뚜방워즈는 준비하고 있습니다.</p>
             <div className="apps">{kidApps.map((app) => <AppCard app={app} key={app.name} />)}</div>
             <p className="note">앱 화면은 기능을 쉽게 보여 드리려고 그린 예시입니다.</p>
           </div>
@@ -137,7 +142,16 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer><div className="shell">© 2026 주식회사 하나알씨피에스</div></footer>
+      <footer>
+        <div className="shell">
+          <ul aria-label="앱별 약관과 개인정보처리방침">
+            {policies.map(({ name, base }) => (
+              <li key={name}>{name} <a href={`${base}/terms.html`} aria-label={`${name} 이용약관`}>이용약관</a> <a href={`${base}/privacy.html`} aria-label={`${name} 개인정보처리방침`}>개인정보처리방침</a></li>
+            ))}
+          </ul>
+          <p>© 2026 주식회사 하나알씨피에스</p>
+        </div>
+      </footer>
     </div>
   );
 }
