@@ -1,10 +1,10 @@
-import { Contact, EFFECTIVE, Help, Legal, Table, company, legalMeta } from "../../legal";
+import { Contact, Help, Legal, Table, company, legalMeta } from "../../legal";
 
 export const metadata = legalMeta("아이코치 개인정보 노출 안내", "아이코치 서버 설정 잘못으로 이용자 정보가 외부에 열려 있던 사실과 조치, 이용자가 할 일을 알립니다.", "/icoach/notice");
 
 export default function Page() {
   return (
-    <Legal app="아이코치" title="아이코치 개인정보 노출 안내" date={`알린 날 ${EFFECTIVE}`}>
+    <Legal app="아이코치" title="아이코치 개인정보 노출 안내" date={`알린 날 2026년 12월 25일`}>
       <p>아이코치 서버의 설정이 잘못돼, 로그인하지 않은 사람도 이용자의 정보를 볼 수 있었습니다. 지금은 볼 수 없게 막았습니다. 아이들의 정보를 안전하게 지키지 못해 죄송합니다.</p>
       <p>어린이와 청소년은 보호자와 함께 읽어 주세요.</p>
       <section>
