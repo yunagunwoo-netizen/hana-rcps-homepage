@@ -69,8 +69,9 @@ const facts = [
 ];
 
 const policies = [
-  { name: "핑", base: "https://ping.ai.kr" },
-  { name: "댕이톡", base: "https://talk.ping.ai.kr" },
+  { name: "핑", terms: "https://ping.ai.kr/terms.html", privacy: "https://ping.ai.kr/privacy.html" },
+  { name: "댕이톡", terms: "https://talk.ping.ai.kr/terms.html", privacy: "https://talk.ping.ai.kr/privacy.html" },
+  { name: "아이코치", terms: "/icoach/terms", privacy: "/icoach/privacy" },
 ];
 
 export default function Home() {
@@ -126,10 +127,11 @@ export default function Home() {
       <footer>
         <div className="shell">
           <ul aria-label="앱별 약관과 개인정보처리방침">
-            {policies.map(({ name, base }) => (
-              <li key={name}>{name} <a href={`${base}/terms.html`} aria-label={`${name} 이용약관`}>이용약관</a> <a href={`${base}/privacy.html`} aria-label={`${name} 개인정보처리방침`}>개인정보처리방침</a></li>
+            {policies.map(({ name, terms, privacy }) => (
+              <li key={name}>{name} <a href={terms} aria-label={`${name} 이용약관`}>이용약관</a> <a href={privacy} aria-label={`${name} 개인정보처리방침`}>개인정보처리방침</a></li>
             ))}
           </ul>
+          <p><a className="more" href="/icoach/notice">아이코치 개인정보 노출 안내</a></p>
           <p>© 2026 주식회사 하나알씨피에스</p>
         </div>
       </footer>
