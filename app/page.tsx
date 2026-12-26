@@ -35,7 +35,7 @@ const apps: App[] = [
   { name: "댕이톡", kind: "가족 메신저", line: "가족끼리만 쓰는 대화방에서 이야기하고 강아지도 함께 돌봅니다.", image: "dang", href: "https://talk.ping.ai.kr/about", alts: ["댕이톡 가족 방의 대화 화면", "댕이톡에서 오늘 강아지 돌보기를 나누는 화면"] },
   { name: "뚜방방", kind: "수학 숙제", line: "사진으로 찍은 숙제를 채점하고 틀린 문제를 다시 풀도록 돕습니다.", image: "math", status: "준비 중", alts: ["뚜방방의 오늘 숙제 화면", "뚜방방의 채점 결과와 다시 풀 문제 화면"] },
   { name: "뚜방워즈", kind: "영어 단어", line: "캐릭터에게 가르치면서 영어 단어를 익힙니다.", image: "word", status: "준비 중", alts: ["뚜방워즈의 캐릭터 방 화면", "뚜방워즈의 단어 뜻 고르기 화면"] },
-  { name: "북퀘스트", kind: "독서와 토론", line: "책을 읽고 AI와 생각을 주고받습니다.", image: "book", href: "https://bookquest.co.kr", alts: ["북퀘스트에서 AI와 책 이야기를 시작하는 화면", "북퀘스트의 토론 배틀 화면"] },
+  { name: "북퀘스트", kind: "독서와 토론", line: "책을 읽고 토론하며 생각을 키웁니다.", image: "book", href: "https://bookquest.co.kr", alts: ["북퀘스트에서 책 이야기를 시작하는 화면", "북퀘스트의 토론 배틀 화면"] },
   { name: "아이코치", kind: "야구 훈련", line: "휴대폰으로 찍은 야구 폼을 AI로 살펴봅니다.", image: "coach", href: "https://icoach.ai.kr", status: "테스트 중", alts: ["아이코치의 투구 분석 점수와 조언 화면", "아이코치의 또래 비교 화면"] },
 ];
 
@@ -72,6 +72,7 @@ const policies = [
   { name: "핑", terms: "https://ping.ai.kr/terms.html", privacy: "https://ping.ai.kr/privacy.html" },
   { name: "댕이톡", terms: "https://talk.ping.ai.kr/terms.html", privacy: "https://talk.ping.ai.kr/privacy.html" },
   { name: "아이코치", terms: "/icoach/terms", privacy: "/icoach/privacy" },
+  { name: "북퀘스트", terms: "/bookquest/terms", privacy: "/bookquest/privacy" },
 ];
 
 export default function Home() {
@@ -94,7 +95,7 @@ export default function Home() {
             </div>
             <figure>
               <div className="devices">
-                <Phone name="book" alt="북퀘스트에서 AI와 책 이야기를 시작하는 화면" sizes={heroSizes} eager />
+                <Phone name="book" alt="북퀘스트에서 책 이야기를 시작하는 화면" sizes={heroSizes} eager />
                 <Phone name="ping" alt="핑의 오늘 화면. 가족이 올린 사진이 모여 있다" sizes={heroSizes} eager />
                 <Phone name="coach" alt="아이코치의 투구 분석 점수와 조언 화면" sizes={heroSizes} eager />
               </div>
