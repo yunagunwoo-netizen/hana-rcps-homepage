@@ -1,3 +1,5 @@
+/* 이 옛 화면만 쓰는 글꼴. 예전에는 모든 화면이 불러왔다(globals.css). */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap");
 .dang-site {
   --ink: #13253b;
   --text: #657287;

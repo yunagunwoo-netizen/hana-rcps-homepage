@@ -10,11 +10,15 @@ export const EFFECTIVE = "2026년 12월 26일";
 export const EXISTING = "2027년 1월 26일";
 export const company = "주식회사 하나알씨피에스";
 
+// 주소를 공유할 때 보이는 그림. 첫 화면과 같은 회사 그림을 쓴다.
+const shareImage = { url: "/renewal/assets/home-v3/share.png", width: 1200, height: 630, alt: "하나알씨피에스" };
+
 export const legalMeta = (title: string, description: string, path: string): Metadata => ({
   title: `${title} | 하나알씨피에스`,
   description,
   alternates: { canonical: `https://hanarcps.com${path}` },
-  openGraph: { type: "article", url: `https://hanarcps.com${path}`, siteName: "하나알씨피에스", locale: "ko_KR", title, description },
+  openGraph: { type: "article", url: `https://hanarcps.com${path}`, siteName: "하나알씨피에스", locale: "ko_KR", title, description, images: [shareImage] },
+  twitter: { card: "summary_large_image", title, description, images: [shareImage] },
 });
 
 export function Table({ label, head, rows }: { label: string; head: string[]; rows: React.ReactNode[][] }) {
@@ -68,7 +72,7 @@ export function Legal({ app, title, date, children }: { app: keyof typeof pages;
       <a className="skip-link" href="#main">본문 바로가기</a>
       <header className="site-header">
         <div className="shell">
-          <Link className="brand" href="/"><img src="/renewal/assets/home-v3/symbol.webp" width="38" height="38" alt="" />하나알씨피에스</Link>
+          <Link className="brand" href="/" prefetch={false}><img src="/renewal/assets/home-v3/symbol.webp" width="38" height="38" alt="" />하나알씨피에스</Link>
           <nav aria-label={`${app} 문서`}>{pages[app].map(([name, href]) => <a href={href} key={href}>{name}</a>)}</nav>
         </div>
       </header>

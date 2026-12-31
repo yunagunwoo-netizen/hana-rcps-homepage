@@ -1,7 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap");
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
-body { margin: 0; background: #fff; color: #13253b; font-family: "Noto Sans KR", "Malgun Gothic", Arial, sans-serif; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #fff; color: #13253b; font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; }
 @media (max-width: 700px) { html { scroll-padding-top: 75px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
